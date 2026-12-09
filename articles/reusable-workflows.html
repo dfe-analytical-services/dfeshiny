@@ -25,7 +25,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">dfeshiny</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.7.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.7.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -112,12 +112,30 @@ repository.</p>
 change is made to a pull request or your main branch on GitHub. The
 results can be found in the checks section of your pull request and
 Actions tab of your repository.</p>
+<div class="section level3">
+<h3 id="git-lfs-support">Git LFS support<a class="anchor" aria-label="anchor" href="#git-lfs-support"></a>
+</h3>
+<p>If your repository uses <a href="https://git-lfs.github.com/" class="external-link">Git
+LFS</a> to store large files (e.g. data files), pass
+<code>use_lfs: "true"</code> so the workflow installs
+<code>git-lfs</code> and downloads the real files instead of LFS
+pointers:</p>
+<pre><code><span><span class="va">jobs</span><span class="op">:</span></span>
+<span>  <span class="va">automatedTests</span><span class="op">:</span></span>
+<span>    <span class="va">uses</span><span class="op">:</span> <span class="va">dfe</span><span class="op">-</span><span class="va">analytical</span><span class="op">-</span><span class="va">services</span><span class="op">/</span><span class="va">dfeshiny</span><span class="op">/</span><span class="va">.github</span><span class="op">/</span><span class="va">workflows</span><span class="op">/</span><span class="va">automated_tests_template.yaml</span><span class="op">@</span><span class="va">main</span></span>
+<span>    <span class="va">with</span><span class="op">:</span></span>
+<span>      <span class="va">use_lfs</span><span class="op">:</span> <span class="st">"true"</span></span></code></pre>
+<p>The same <code>use_lfs</code> input is available on the dashboard
+deploy template. If you enable it for tests you should also enable it
+for deployment, otherwise the deploy will push LFS pointer files instead
+of the actual data.</p>
 <p>Clicking into a given test result will show the steps taken to run
 the automated tests and under the <strong>Run tests</strong> stage, you
 can find the results of the tests as shown below.</p>
 <div class="float">
 <img src="images/GA-automated-tests-results.png" alt="Image of the results of example automated tests viewed in GitHub Actions"><div class="figcaption">Image of the results of example automated tests
 viewed in GitHub Actions</div>
+</div>
 </div>
 </div>
 <div class="section level2">

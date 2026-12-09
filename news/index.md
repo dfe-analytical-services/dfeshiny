@@ -1,5 +1,11 @@
 # Changelog
 
+## dfeshiny 0.7.1
+
+- Added optional `use_lfs` input to the automated tests and dashboard
+  deploy reusable workflows, enabling Git LFS support for repositories
+  that store large files
+
 ## dfeshiny 0.7.0
 
 - Use shinyGovstyle 0.3.0 or later from CRAN instead of the GitHub
@@ -13,6 +19,8 @@
 
 ## dfeshiny 0.6.0
 
+- Fixed the `CHROMOTE_HEADLESS` environment variable in the automated
+  tests template so it persists across steps
 - Deprecated
   [`dfe_reactable()`](https://dfe-analytical-services.github.io/dfeshiny/reference/dfe_reactable.md),
   [`external_link()`](https://dfe-analytical-services.github.io/dfeshiny/reference/external_link.md)
